@@ -1,0 +1,1 @@
+{"name":"chanseo-game-client-portfolio","private":true,"type":"module","scripts":{"build":"node scripts/build.mjs","start":"node scripts/serve.mjs","test":"node scripts/check.mjs"}}
