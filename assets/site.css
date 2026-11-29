@@ -13,3 +13,6 @@
 
 
 .roles.single{grid-template-columns:1fr}
+
+/* Pot’s On! gameplay screenshots: preserve the original aspect ratio. */
+.pots-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:center}.pots-gallery img{width:100%;height:auto;object-fit:contain}.detail-cover.pots-gallery{padding:12px;max-height:none;align-items:start}.pots-gallery figure{min-width:0;width:100%;margin:0}.pots-gallery figcaption{color:#fff;text-align:center;font-size:.85rem;margin:8px 0 0}.detail-cover.pots-gallery img{max-height:none;border-radius:4px}@media(max-width:600px){.pots-gallery{grid-template-columns:1fr}.detail-cover.pots-gallery{gap:16px}}
