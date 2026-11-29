@@ -28,3 +28,6 @@
 
 /* Keep contact information visible in the introductory area without competing with the main actions. */
 .hero-contact{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:20px;color:var(--muted);font-size:.95rem;line-height:1.55}.hero-contact a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;max-width:100%;overflow-wrap:anywhere}.hero-contact a svg{flex:none;color:var(--muted)}.hero-contact a:hover,.hero-contact a:focus-visible{text-decoration:underline}.hero-contact+.actions{margin-top:22px}@media print{.hero-contact{display:none}}
+
+/* Email and phone are selectable text, not action links. Preserve the existing contact layout. */
+.hero-contact > .contact-text{display:inline-flex;align-items:center;gap:9px;max-width:100%;overflow-wrap:anywhere;user-select:text}.hero-contact > .contact-text svg{flex:none;color:var(--muted)}.contact .contact-text{user-select:text;overflow-wrap:anywhere}
