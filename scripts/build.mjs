@@ -69,6 +69,71 @@ function renderMarkdown(content){
 function nav(base){return `<a class="skip" href="#main">본문으로 건너뛰기</a><header class="topbar"><nav class="wrap nav" aria-label="주 메뉴"><a class="brand" href="${base}index.html"><span class="brand-mark" aria-hidden="true">{ }</span>정찬서<span class="sr-only"> 포트폴리오 홈</span></a><div class="nav-links"><a href="${base}index.html#projects">프로젝트</a><a class="desktop-link" href="${base}index.html#skills">기술 역량</a><a class="desktop-link" href="${base}index.html#contact">연락처</a></div></nav></header>`;}
 function contact(){return `<section class="contact" id="contact"><div class="wrap contact-inner"><div><span class="eyebrow">CONTACT</span><h2>연락처</h2><p>게임 클라이언트 프로그래머 정찬서</p></div><div class="actions"><a href="mailto:ddatmouse00@gmail.com">ddatmouse00@gmail.com</a><a href="https://github.com/DDATMOUSE00">GitHub</a></div></div></section>`;}
 const footer=`<footer class="wrap footer"><span>정찬서 · Game Client Programmer</span><span>Unity / C# · Portfolio 2026</span></footer>`;
+// Keep approved C# source evidence ahead of historical diffs; preserve original snapshot and comments.
+const sourceEvidenceRows = {
+  "9886361": "<p>현재 프로필 복원 관련 코드: <a href=\"https://gist.github.com/DDATMOUSE00/55f60802a78a7df94b87d92654913aba#file-metacurrencycontroller-cs\">MetaCurrencyController.cs</a> · <a href=\"https://gist.github.com/DDATMOUSE00/55f60802a78a7df94b87d92654913aba#file-metaupgradecontroller-cs\">MetaUpgradeController.cs</a></p>",
+  "273dfe8e": "<p>턴제 전투 당시 원본 코드: <a href=\"https://gist.github.com/DDATMOUSE00/55f60802a78a7df94b87d92654913aba#file-history-273dfe8e-combatactiongroup-cs\">타격 그룹</a> · <a href=\"https://gist.github.com/DDATMOUSE00/55f60802a78a7df94b87d92654913aba#file-history-273dfe8e-effecttokenemitter-cs\">토큰 처리</a> · <a href=\"https://gist.github.com/DDATMOUSE00/55f60802a78a7df94b87d92654913aba#file-history-05a52c2e-combatitemreceiver-cs\">OnHit 효과</a> · <a href=\"https://gist.github.com/DDATMOUSE00/55f60802a78a7df94b87d92654913aba#file-history-dae17817-combatstatuscontroller-cs\">상태이상 관리</a> · <a href=\"https://gist.github.com/DDATMOUSE00/55f60802a78a7df94b87d92654913aba#file-history-dae17817-combatstatusstack-cs\">상태이상 스택</a></p><p>현재 main 코드 (팀 개발 포함): <a href=\"https://gist.github.com/DDATMOUSE00/55f60802a78a7df94b87d92654913aba#file-combatactiongroup-cs\">CombatActionGroup.cs</a> · <a href=\"https://gist.github.com/DDATMOUSE00/55f60802a78a7df94b87d92654913aba#file-combatactionresult-cs\">CombatActionResult.cs</a> · <a href=\"https://gist.github.com/DDATMOUSE00/55f60802a78a7df94b87d92654913aba#file-effecttokenemitter-cs\">EffectTokenEmitter.cs</a> · <a href=\"https://gist.github.com/DDATMOUSE00/55f60802a78a7df94b87d92654913aba#file-combatitemreceiver-cs\">CombatItemReceiver.cs</a> · <a href=\"https://gist.github.com/DDATMOUSE00/55f60802a78a7df94b87d92654913aba#file-combatstatuscontroller-cs\">CombatStatusController.cs</a></p>",
+  "fb8f396": "<p>관련 원본 코드: <a href=\"https://gist.github.com/DDATMOUSE00/55f60802a78a7df94b87d92654913aba#file-savesystem-cs\">SaveSystem.cs</a></p>",
+  "38ece00": "<p>관련 원본 코드: <a href=\"https://gist.github.com/DDATMOUSE00/55f60802a78a7df94b87d92654913aba#file-gameloguploader-cs\">GameLogUploader.cs</a> · <a href=\"https://gist.github.com/DDATMOUSE00/55f60802a78a7df94b87d92654913aba#file-gamelogprofilerules-cs\">GameLogProfileRules.cs</a></p>",
+  "341ea62": "<p>관련 원본 코드: <a href=\"https://gist.github.com/DDATMOUSE00/55f60802a78a7df94b87d92654913aba#file-weapontooltippresenter-cs\">WeaponTooltipPresenter.cs</a> · <a href=\"https://gist.github.com/DDATMOUSE00/55f60802a78a7df94b87d92654913aba#file-weapontooltipview-cs\">WeaponTooltipView.cs</a></p>",
+  "fd97e5b": "<p>관련 원본 코드: <a href=\"https://gist.github.com/DDATMOUSE00/55f60802a78a7df94b87d92654913aba#file-combatcontributionmeterpresenter-cs\">CombatContributionMeterPresenter.cs</a></p>",
+  "5360a3f": "<p>당시 개인 구현 원본 코드: <a href=\"https://gist.github.com/DDATMOUSE00/55f60802a78a7df94b87d92654913aba#file-history-5360a3fd-localizationeditorwindow-cs\">LocalizationEditorWindow.cs (당시 버전)</a> · <a href=\"https://gist.github.com/DDATMOUSE00/55f60802a78a7df94b87d92654913aba#file-history-c811ed20-localizationtooltippreviewwindow-cs\">LocalizationTooltipPreviewWindow.cs (당시 버전)</a></p><p>현재 런타임 폰트 적용 코드: <a href=\"https://gist.github.com/DDATMOUSE00/55f60802a78a7df94b87d92654913aba#file-localizedtmpfontapplier-cs\">LocalizedTmpFontApplier.cs</a></p>",
+  "9e427baf": "<p>현재 도전과제 관련 코드 (팀 개발 포함): <a href=\"https://gist.github.com/DDATMOUSE00/55f60802a78a7df94b87d92654913aba#file-steamachievementservice-cs\">SteamAchievementService.cs</a> · <a href=\"https://gist.github.com/DDATMOUSE00/55f60802a78a7df94b87d92654913aba#file-steamachievementtracker-cs\">SteamAchievementTracker.cs</a> · <a href=\"https://gist.github.com/DDATMOUSE00/55f60802a78a7df94b87d92654913aba#file-steamachievementids-cs\">SteamAchievementIds.cs</a></p>"
+};
+const printSourceFiles = {
+  "273dfe8e": [
+    "history-273dfe8e-effecttokenemitter-cs",
+    "EffectTokenEmitter.cs (당시 버전)"
+  ],
+  "fb8f396": [
+    "savesystem-cs",
+    "SaveSystem.cs"
+  ],
+  "38ece00": [
+    "gameloguploader-cs",
+    "GameLogUploader.cs"
+  ],
+  "341ea62": [
+    "weapontooltipview-cs",
+    "WeaponTooltipView.cs"
+  ],
+  "fd97e5b": [
+    "combatcontributionmeterpresenter-cs",
+    "CombatContributionMeterPresenter.cs"
+  ],
+  "5360a3f": [
+    "history-5360a3fd-localizationeditorwindow-cs",
+    "LocalizationEditorWindow.cs (당시 버전)"
+  ],
+  "9e427baf": [
+    "steamachievementtracker-cs",
+    "SteamAchievementTracker.cs"
+  ]
+};
+function formatSourceEvidence(html, mode, additions, printFiles) {
+  const diffAnchor=/<a href="(https:\/\/gist\.github\.com\/DDATMOUSE00\/[a-f0-9]+)#file-commit-([a-f0-9]+)-diff">([^<]+)<\/a>/g;
+  if(mode==="print"){
+    return html.replace(diffAnchor,(whole,base,hash,label)=>{
+      if(hash.startsWith("3229148")) return whole;
+      const item=Object.entries(printFiles).find(([prefix])=>hash.startsWith(prefix))?.[1];
+      return item?`<a href="${base}#file-${item[0]}">${item[1]}</a>`:whole;
+    }).replace(/<a href="https:\/\/gist\.github\.com\/DDATMOUSE00\/[a-f0-9]+#file-commit-3229148[a-f0-9]*-diff">[^<]+<\/a> · (?=<a href="https:\/\/gist\.github\.com\/DDATMOUSE00\/[a-f0-9]+#file-shopmanager-cs">)/g,"");
+  }
+  html=html.replace(diffAnchor,(_,base,hash,label)=>`<a href="${base}#file-commit-${hash}-diff">${label.replace(/ \(변경 이력\)$/,"")} (변경 이력)</a>`);
+  if(mode==="pots-on"){
+    html=html.replaceAll("실시간 전투로의 전환","턴제 전투 당시의 개인 구현과 실시간 전투 전환");
+    html=html.replace(/<p>([\s\S]*?)<\/p>/g,(whole,inner)=>{
+      const key=Object.keys(additions).find(k=>inner.includes("#file-commit-"+k));
+      if(!key)return whole;
+      const history=inner.replace(/^(?:관련 구현: |턴제 전투 당시 개인 구현: |개인 기여 변경 이력: )/,"");
+      return additions[key]+"<p>개인 기여 변경 이력: "+history+"</p>";
+    });
+  }
+  if(mode==="sequence"){
+    html=html.replace(/(<p>(?:(?!<\/p>)[\s\S])*?#file-commit-3229148(?:(?!<\/p>)[\s\S])*?<\/p>)(<h2[^>]*>관련 코드<\/h2>)(<p>(?:(?!<\/p>)[\s\S])*?#file-shopmanager-cs(?:(?!<\/p>)[\s\S])*?<\/p>)/,(_,history,heading,code)=>heading+code+history.replace(/^<p>/,"<p>개인 기여 변경 이력: "));
+  }
+  return html;
+}
 function layout({title,description,body,base='',print=false}){return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#10282b"><title>${esc(title)}</title><link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${base}assets/site.css"><script src="${base}assets/site.js" defer></script></head><body${print?' class="print-body"':''}>${print?'':nav(base)}${body}${print?'':contact()+footer}</body></html>\n`;}
 const skillMarkup=()=>skills.map(s=>`<div class="skill"><h3>${s.title}</h3><p>${s.body}</p></div>`).join('');
 const first=projects[0];
@@ -86,7 +151,7 @@ for(const [index,p] of orderedProjects.entries()){
  content=content.slice(content.indexOf('## '));
  const rendered=renderMarkdown(editArticle(content,p.slug));const previous=orderedProjects[(index+orderedProjects.length-1)%orderedProjects.length];const next=orderedProjects[(index+1)%orderedProjects.length];
  const body=`<main id="main" class="wrap"><section class="detail-hero"><div class="breadcrumbs"><a href="../index.html#${p.kind==='solo'?'personal-projects':index===0?'projects':'sub-projects'}">${p.kind==='solo'?'개인 프로젝트':index===0?'메인 프로젝트':'서브 프로젝트'}</a> / ${esc(p.name)}</div><span class="eyebrow">${index===0?'MAIN PROJECT':p.kind==='solo'?'PERSONAL PROJECT':'SUB PROJECT · TEAM'} · UNITY / C#</span><h1>${esc(p.name)}</h1><p class="description">${p.description}</p><p class="meta">${p.team} · ${p.period}${index===0?' · Client Programmer':''}</p><div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>${media(p,'../',true)}<div class="roles ${p.kind==='solo'?'single':''}"><div class="role personal"><h2>${p.kind==='solo'?'구현한 기능':'개인 기여'}</h2><p>${p.personal}</p></div>${p.kind==='solo'?'':`<div class="role"><h2>공동 작업</h2><p>${p.teamWork}</p></div>`}</div></section><div class="detail-layout"><aside class="toc" aria-label="페이지 목차"><strong>프로젝트 보기</strong><a href="#overview">${p.slug==='fuel'?'기획 요약':'구현 요약'}</a>${rendered.headings.map(h=>`<a href="#${h.id}">${inline(h.title)}</a>`).join('')}<a href="#source">프로젝트 자료</a></aside><article class="article"><h2 id="overview">${p.slug==='fuel'?'기획 요약':'구현 요약'}</h2><p>${p.result}</p><div class="flow-box"><strong>핵심 처리 흐름</strong>${flow(p.flow)}</div>${p.limit?`<p class="source-note">${p.limit}</p>`:''}${rendered.html}<h2 id="source">프로젝트 자료</h2><p><a href="${source.url}">Notion에서 프로젝트 보기</a></p></article></div><nav class="next-projects" aria-label="프로젝트 탐색"><a href="${previous.slug}.html">이전 · ${esc(previous.name)}</a><a href="${next.slug}.html">다음 · ${esc(next.name)}</a></nav></main>`;
- await fs.writeFile(path.join(root,'projects',p.slug+'.html'),layout({title:`${p.name} | 정찬서 포트폴리오`,description:p.description,body,base:'../'}));
+ await fs.writeFile(path.join(root,'projects',p.slug+'.html'),formatSourceEvidence(layout({title:`${p.name} | 정찬서 포트폴리오`,description:p.description,body,base:'../'}),p.slug,sourceEvidenceRows,printSourceFiles));
 }
 let pageNumber=0;const sheet=body=>{pageNumber++;return `<section class="sheet">${body}<div class="print-footer"><span>정찬서 · Game Client Programmer</span><span>${String(pageNumber).padStart(2,'0')}</span></div></section>`;};
 const printFlow=steps=>`<div class="print-flow" aria-label="처리 순서">${steps.map((s,i)=>`<div>${i+1}. ${esc(s)}</div>`).join('')}</div>`;
@@ -98,7 +163,7 @@ for(const p of orderedProjects.slice(1)){
  const source=sources.find(s=>s.id===p.id);const links=[...editArticle(source.text,p.slug).matchAll(/\[([^\]]+)\]\((https:\/\/[^\s]+)\)/g)].slice(0,3);
  printBody+=sheet(`<span class="eyebrow">${p.kind==='solo'?'PERSONAL PROJECT':'SUB PROJECT / TEAM'} / UNITY · C#</span><h2 style="margin-top:15px">${esc(p.name)}</h2><p class="print-meta">${p.team} · ${p.period}</p><p>${p.description}</p>${p.image?`<img class="print-cover" src="assets/media/${p.image.endsWith('.gif')?p.image.replace('.gif','-still.png'):p.image}" alt="${esc(p.name)} 실제 게임 화면">`:'<p class="print-note">플레이 이미지 준비 중</p>'}<div class="print-role"><p><strong>${p.kind==='solo'?'구현한 기능':'개인 기여'}</strong> · ${p.personal}</p>${p.kind==='solo'?'':`<p><strong>공동 작업</strong> · ${p.teamWork}</p>`}</div><div class="print-block"><h3>${p.slug==='fuel'?'기획 내용':'구현'}</h3><ul>${p.points.map(x=>`<li>${x}</li>`).join('')}</ul>${printFlow(p.flow)}</div><h3>결과와 회고</h3><p>${p.result}</p>${p.limit?`<p class="print-note">${p.limit}</p>`:''}<p class="print-links">${p.slug==='fuel'?'프로젝트 자료':'관련 코드'}: ${links.map(m=>`<a href="${esc(evidenceUrl(m[2]))}">${inline(readableLinkLabel(m[1],m[2]))}</a>`).join(' · ')}<br>상세 설명: <a href="https://app.notion.com/p/${p.id}">Notion 프로젝트 상세</a></p>`);
 }
-await fs.writeFile(path.join(root,'print.html'),layout({title:'정찬서 | A4 PDF 포트폴리오',description:'A4 출력 전용 게임 클라이언트 개발자 포트폴리오',print:true,body:`<header class="print-bar"><div><strong>A4 포트폴리오</strong><p>용지 A4 · 배율 100% · 여백 없음 · 머리글/바닥글 끄기 · 배경 그래픽 켜기</p></div><div class="actions"><a class="button" href="index.html">웹사이트로 돌아가기</a><button class="button primary" type="button" data-print>인쇄 / PDF 저장</button></div></header><main id="main">${printBody}</main>`}));
+await fs.writeFile(path.join(root,'print.html'),formatSourceEvidence(layout({title:'정찬서 | A4 PDF 포트폴리오',description:'A4 출력 전용 게임 클라이언트 개발자 포트폴리오',print:true,body:`<header class="print-bar"><div><strong>A4 포트폴리오</strong><p>용지 A4 · 배율 100% · 여백 없음 · 머리글/바닥글 끄기 · 배경 그래픽 켜기</p></div><div class="actions"><a class="button" href="index.html">웹사이트로 돌아가기</a><button class="button primary" type="button" data-print>인쇄 / PDF 저장</button></div></header><main id="main">${printBody}</main>`}), 'print',sourceEvidenceRows,printSourceFiles));
 await fs.writeFile(path.join(root,'404.html'),layout({title:'페이지를 찾을 수 없습니다 | 정찬서',description:'요청하신 페이지가 없습니다.',body:'<main id="main" class="wrap section"><h1>페이지를 찾을 수 없습니다.</h1><p>주소를 확인하거나 프로젝트 목록으로 돌아가 주세요.</p><a class="button primary" href="index.html">포트폴리오 홈</a></main>'}));
 await fs.writeFile(path.join(root,'assets/favicon.svg'),'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#10282b"/><text x="32" y="43" text-anchor="middle" font-size="36" font-family="monospace" fill="#c5eadb">{}</text></svg>');
 console.log(`Generated main + ${projects.length} project pages + ${pageNumber}-page A4 print layout + 404. No deployment performed.`);
